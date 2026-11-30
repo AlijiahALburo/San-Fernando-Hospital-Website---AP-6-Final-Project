@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>San Fernando Hospital</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap" id="topInfo"></div></div>
+<nav><div class="wrap">
+  <div class="logo" id="logo"></div>
+  <ul id="menu"></ul>
+  <a class="btn" href="#patientservices">Book Appointment</a>
+</div></nav>
+
+<div class="hero"><div class="wrap" id="home">
+  <div>
+    <span class="pill">Trusted Care, Your Way</span>
+    <h1>Your Health,<br><span>Our Priority</span></h1>
+    <p id="heroText"></p>
+    <div class="mini" id="mini"></div>
+  </div>
+  <div class="slot heroPhoto" data-key="hero" data-label="Hero doctor photo"></div>
+
+  <div class="bookcard">
+    <h3>Need Care Today?</h3><small>Our team is ready to help you.</small>
+    <div id="quickInfo"></div>
+    <a class="btn" href="#patientservices">Book an Appointment</a>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <div class="strip" id="strip"></div>
+
+  <section id="departments">
+    <h2>Our Services</h2><p class="sub">Specialized care for every member of your family.</p>
+    <div class="grid" id="deptGrid"></div>
+  </section>
+
+  <section id="doctors">
+    <h2>Our Doctors</h2><p class="sub">Choose a department to filter the list.</p>
+    <div class="chips" id="filters"></div>
+    <div class="grid" id="docGrid"></div>
+  </section>
+
+  <section id="about">
+    <div class="why">
+      <div class="slot lobby" data-key="lobby" data-label="Hospital lobby photo"></div>
+      <div>
+        <span class="pill">Why Choose Us</span>
+        <h2 style="margin-top:10px">We’re Here for Your Better Health</h2>
+        <ul id="whyList"></ul>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <section id="patientservices">
+    <h2>Patient Services</h2><p class="sub">Book a visit and adjust the website to your needs.</p>
+    <div class="svcGrid">
+      <div class="card">
+        <h3>Book an Appointment</h3>
+        <input id="pName" placeholder="Full name">
+        <input id="pPhone" placeholder="Phone number">
+        <select id="pDept" onchange="fillDoctorSelect(this.value)"></select>
+        <select id="pDoctor"></select>
+        <input id="pDate" type="date">
+        <select id="pTime"></select>
+        <button class="btn" onclick="bookAppointment()">Book Now</button>
+        <div id="apptSection">
+          <h3>Booked Appointments (<span id="apptCount">0</span>)</h3>
+          <ul id="appts"></ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Accessibility Settings</h3>
+        <p>Make the website easier to read and use.</p>
+        <div class="row"><span>Text size: <b id="sizeLabel">100%</b></span>
+          <span><button class="chip" onclick="changeTextSize(-10)">A−</button><button class="chip" onclick="changeTextSize(10)">A+</button></span></div>
+        <div class="row"><span>Theme</span>
+          <span><button class="chip" id="themeLight" onclick="setTheme('light')">Light</button><button class="chip" id="themeDark" onclick="setTheme('dark')">Dark</button></span></div>
+        <div class="row"><span>Smooth scrolling: <b id="motionLabel">On</b></span>
+          <button class="chip" onclick="toggleSmooth()">Toggle</button></div>
+        <button class="btn" onclick="resetSettings()">Reset to Default</button>
+        <button class="chip" id="proofBtn" onclick="toggleProof()">Show Proof</button>
+        <p id="singletonCheck" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2>What Our Patients Say</h2><p class="sub">Sample reviews: replace with real feedback later.</p>
+    <div class="grid" id="reviewGrid"></div>
+  </section>
+
+  <div class="news">
+    <div><h3>Stay Updated with Our Health Tips</h3><p>Subscribe to our newsletter for the latest updates.</p></div>
+    <div class="f"><input id="email" placeholder="Enter your email address"><button class="btn" onclick="subscribe()">Subscribe</button></div>
+  </div>
+</div>
+
+<footer id="contact"><div class="wrap">
+  <div class="cols" id="footCols"></div>
+  <div class="copy" id="copy"></div>
+</div></footer>
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
